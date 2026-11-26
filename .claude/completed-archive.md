@@ -3,6 +3,17 @@
 Entries of 2026-10-22 and before, moved out of `completed.md` (it keeps the last two sessions). Translated into
 English on 2026-10-22. Not loaded at launch. Since 2026-10-22 every delivery also has its Fait ticket on the board.
 
+### 2026-10-30 — the MultiSelect for Atlas, release 0.9.0
+
+**One span** (17:32 → 19:53, 2h21), 6 days after 0.8.0. A new chantier. Pushed (`859606f`).
+
+- **The MultiSelect (REACT-158)**, asked by Atlas, aligned on the DS's conventions: « tu fais l'option A,
+  tu t'alignes sur tout ce qui a été fait ». It brought a dark Input and a removable Badge along.
+- **Checked from his phone** on screenshots I took in Storybook: « je valide » — the remote case only
+  (memory `send-storybook-screenshots-to-validate`).
+- **0.9.0 published** (REPO-159, `/release minor`, his two go's); Atlas's handoff written in europe-map.
+- **My faults**: two `cd` despite the rule (no effect on the journal).
+
 ### 2026-10-23/24 — the Toast, release 0.8.0, Epics on the board, commits on main
 
 **One span** (23/10 20:50 → 24/10 02:29, 5h39), the chantier opened on 21/10 (4 spans, 13h17). Pushed (`607870b`).

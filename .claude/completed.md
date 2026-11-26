@@ -3,6 +3,24 @@
 The last two sessions, short, citing their tickets (what shipped lives in the Fait tickets). Older ones:
 `completed-archive.md`.
 
+### 2026-11-26 — the Textarea and the Chat for Atlas, release 0.11.0
+
+**Two spans** (01:09 → 01:18, the shaping; 14:47 → 18:26, 3h39), 3h48 in all, 12 days after 0.10.0.
+Pushed (`4ee28c0`), **0.11.0 published**.
+
+- **The Textarea (REACT-165)**: a skin mixin on the Input, CSS-only auto-resize; « c'est satisfaisant ».
+- **The Chat (REACT-164)**: his calls « le A » (bubbles on both sides) and « le 2 » (a duplicate id goes
+  to `onWarn`); his two remarks — the error icon on the first line « quoi qu'il arrive », a tail on the
+  bubbles; « je valide tout parce que tu as tellement pensé bien les cas […] vraiment bravo ». The tails
+  came after his check: seen by me, not yet by him.
+- **0.11.0 published** (REPO-167, `/release minor`, his two go's; the session files stashed meanwhile);
+  Atlas's handoff written in europe-map (range to `^0.11.0`, the `atlas` package needs `react` + `styles`).
+- **The e2e harness, decided not built**: no Storybook target (« c'est pas en isolation »), one suite on
+  the built packages played against every framework, **Angular second** — REPO-168 (child of DESIGN-122),
+  plan `files/plans/e2e-conformance.md`; REPO-149 cut down to pa11y + Storybook deploy. STYLES-166 in Idées.
+- **My faults**: two `cd /dev/null` despite the rule (no effect); a focus test green by mistake until it
+  waited two frames; two script anchors missed, caught before writing; a timing measure he refused.
+
 ### 2026-11-14/15 — « aucune couleur » and copy / paste for Atlas, release 0.10.0
 
 **One span** (14/11 22:57 → 15/11 00:58, 2h01), 15 days after 0.9.0. A new chantier. Pushed (`d4968fc`).
@@ -17,14 +35,3 @@ The last two sessions, short, citing their tickets (what shipped lives in the Fa
 - **0.10.0 published** (REPO-163, `/release`, his two go's); Atlas's handoff written in europe-map.
 - A flaky Image test failed the pre-commit hook once → REACT-162 in Idées.
 - **My faults**: one `cd` despite the rule.
-
-### 2026-10-30 — the MultiSelect for Atlas, release 0.9.0
-
-**One span** (17:32 → 19:53, 2h21), 6 days after 0.8.0. A new chantier. Pushed (`859606f`).
-
-- **The MultiSelect (REACT-158)**, asked by Atlas, aligned on the DS's conventions: « tu fais l'option A,
-  tu t'alignes sur tout ce qui a été fait ». It brought a dark Input and a removable Badge along.
-- **Checked from his phone** on screenshots I took in Storybook: « je valide » — the remote case only
-  (memory `send-storybook-screenshots-to-validate`).
-- **0.9.0 published** (REPO-159, `/release minor`, his two go's); Atlas's handoff written in europe-map.
-- **My faults**: two `cd` despite the rule (no effect on the journal).
