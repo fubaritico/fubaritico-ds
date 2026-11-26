@@ -40,7 +40,7 @@ behaviours that look like bugs are documented decisions.
 
 Atoms and molecules: Alert, Avatar, Badge, Button, Card, Checkbox, Dropdown, IconButton, Image,
 Input, LinkButton, Listbox, NextLinkButton, Pagination, ProgressBar, Rating, Skeleton, Spinner,
-Tooltip, Typography.
+Textarea, Tooltip, Typography.
 Overlays: BottomSheet, Drawer, Modal.
 Composites: DataTable, Menu, Tabs, Typeahead.
 

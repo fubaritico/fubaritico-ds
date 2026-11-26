@@ -31,6 +31,8 @@
        input border IS the only boundary of the control, so it must be identifiable. The
        `--color-border-strong` role, shared with every control boundary (outline button, badge). */
     --ui-input-border-color: var(--color-border-strong);
+    /* Read by the Textarea's auto-resize bounds too (textarea.css): one value for both. */
+    --ui-input-border-width: 1px;
     --ui-input-radius: var(--radius-sm);
     --ui-input-ring-color: var(--color-focus);
     --ui-input-ring-offset: 2px;
@@ -49,11 +51,23 @@
     inline-size: 100%;
     block-size: var(--ui-input-height);
     padding-inline: var(--ui-input-padding-inline);
-    border: 1px solid var(--ui-input-border-color);
-    border-start-start-radius: var(--ui-input-radius-start-start, var(--ui-input-radius));
-    border-start-end-radius: var(--ui-input-radius-start-end, var(--ui-input-radius));
-    border-end-start-radius: var(--ui-input-radius-end-start, var(--ui-input-radius));
-    border-end-end-radius: var(--ui-input-radius-end-end, var(--ui-input-radius));
+    border: var(--ui-input-border-width) solid var(--ui-input-border-color);
+    border-start-start-radius: var(
+      --ui-input-radius-start-start,
+      var(--ui-input-radius)
+    );
+    border-start-end-radius: var(
+      --ui-input-radius-start-end,
+      var(--ui-input-radius)
+    );
+    border-end-start-radius: var(
+      --ui-input-radius-end-start,
+      var(--ui-input-radius)
+    );
+    border-end-end-radius: var(
+      --ui-input-radius-end-end,
+      var(--ui-input-radius)
+    );
     background-color: var(--ui-input-bg);
     color: var(--ui-input-fg);
     font-family: var(--ui-input-font-family);

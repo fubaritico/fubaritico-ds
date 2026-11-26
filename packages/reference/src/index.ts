@@ -151,9 +151,19 @@ export type {
   RatingVariant,
 } from './components/Rating'
 
-
 export { Tabs } from './components/Tabs'
 export type { TabsProps, TabsVariant } from './components/Tabs'
+
+export { Textarea } from './components/Textarea'
+export type {
+  TextareaAutoResizeProps,
+  TextareaBaseProps,
+  TextareaFixedProps,
+  TextareaMessageType,
+  TextareaProps,
+  TextareaSize,
+  TextareaVariant,
+} from './components/Textarea'
 
 export { TruncatedText } from './components/TruncatedText'
 export type { TruncatedTextProps } from './components/TruncatedText'

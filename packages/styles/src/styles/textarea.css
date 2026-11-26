@@ -1,0 +1,75 @@
+/**
+ * Textarea — multiline extension of the Input skin (Open/Closed).
+ *
+ * NOT a standalone block: `.ui-textarea` is always MIXED onto `.ui-input`
+ * (`class="ui-input ui-input--sm ui-textarea ui-textarea--sm"`). It reuses every Input capability —
+ * colours, border, radius corners, focus ring, disabled, the dark scheme, the invalid state, the
+ * inline padding and font size per size — and only adds the multiline geometry: an auto block size
+ * driven by `rows`, a block padding, a line height, the resize handle, and the opt-in auto-resize.
+ * Input itself is never modified (IconButton-on-Button precedent).
+ *
+ * Import order matters: this partial loads AFTER input.css, so within `@layer ui.components` these
+ * single-class rules win the geometry props they override on `.ui-input` (`block-size`).
+ *
+ * Auto-resize (`--auto-resize`) uses `field-sizing: content` (Baseline 2026: Chrome 123, Safari 26.2,
+ * Firefox 152). A browser without it keeps the `rows` height and scrolls — a declared degraded mode.
+ * The bounds are set in rows by the component, as inline custom properties:
+ *   - `--ui-textarea-rows`      the minimum height in rows (the native `rows`; 2 by default, as HTML);
+ *   - `--ui-textarea-max-rows`  the maximum height in rows. Left undeclared, the `max-block-size`
+ *     declaration that reads it is invalid at computed-value time and falls back to `none`: no cap.
+ *
+ * Override surface (white-label), by precedence:
+ *   1. Redefine the component-scoped `--ui-textarea-*` vars, or any reused `--ui-input-*` var.
+ *   2. Redefine a global token (e.g. `--font-line-height-normal`) → re-skins everything that uses it.
+ *   3. Write any plain selector: being unlayered, it beats this layered skin with no specificity war.
+ *
+ * Values come from @fubaritico/tokens.
+ */
+@layer ui.components {
+  .ui-textarea {
+    /* ---- override API (component-scoped) ---- */
+    --ui-textarea-padding-block: var(--spacing-2); /* md */
+    --ui-textarea-line-height: var(--font-line-height-normal);
+    /* The user's resize handle; `none` under auto-resize (the content drives the height). Physical
+       `vertical`, not the logical `block`: that keyword is not Baseline yet (MDN, 2026-11). */
+    --ui-textarea-resize: vertical;
+    /* Minimum rows under auto-resize — the HTML default of `rows`, re-set inline by the component. */
+    --ui-textarea-rows: 2;
+
+    /* ---- multiline geometry (overrides Input's single-line recipe) ---- */
+    /* `block` drops the inline-block baseline gap a textarea leaves under it. */
+    display: block;
+    block-size: auto;
+    padding-block: var(--ui-textarea-padding-block);
+    line-height: var(--ui-textarea-line-height);
+    resize: var(--ui-textarea-resize);
+  }
+
+  /* ---- size modifiers (only the block padding; the inline padding and font size come from Input) ---- */
+  .ui-textarea--sm {
+    --ui-textarea-padding-block: var(--spacing-1-5);
+  }
+
+  /* `md` is the default size (base) — the resolver emits '' for it, so no `.ui-textarea--md` rule. */
+
+  .ui-textarea--lg {
+    --ui-textarea-padding-block: var(--spacing-3);
+  }
+
+  /* ---- auto-resize: grows with its content between `rows` and `maxRows` ----
+     The bounds are rows of text (`1lh` = one computed line height) plus the block padding and the
+     border of `.ui-input` on both edges, since the box is `border-box`. Mechanics, not look. */
+  .ui-textarea--auto-resize {
+    --ui-textarea-resize: none;
+
+    field-sizing: content;
+    min-block-size: calc(
+      var(--ui-textarea-rows) * 1lh + 2 * var(--ui-textarea-padding-block) + 2 *
+        var(--ui-input-border-width)
+    );
+    max-block-size: calc(
+      var(--ui-textarea-max-rows) * 1lh + 2 * var(--ui-textarea-padding-block) +
+        2 * var(--ui-input-border-width)
+    );
+  }
+}

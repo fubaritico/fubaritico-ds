@@ -1,18 +1,15 @@
 import clsx from 'clsx'
-import { useId } from 'react'
 
 import {
   INPUT_ICON_CLASS,
-  INPUT_LABEL_CLASS,
-  INPUT_MESSAGE_CLASS,
-  INPUT_MESSAGE_ERROR_CLASS,
   inputAffixVariants,
-  inputFieldVariants,
   inputVariants,
 } from '@fubaritico/variants'
 
+import { Field, useFieldState } from '../Field'
 import { Icon } from '../Icon'
 
+import type { FieldMessageType } from '../Field'
 import type { IconName, IconSize } from '../Icon'
 import type { InputSize, InputVariant } from '@fubaritico/variants'
 import type { ComponentProps } from 'react'
@@ -20,7 +17,7 @@ import type { ComponentProps } from 'react'
 export type { InputSize, InputVariant }
 
 /** Semantic of the helper message — drives the colour, `aria-invalid` and `role="alert"`. */
-export type InputMessageType = 'error' | 'info'
+export type InputMessageType = FieldMessageType
 
 /**
  * Props of the {@link Input} component.
@@ -46,9 +43,6 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
 /** Pixel size of the trailing icon per control size (the SVG dimension, not a class). */
 const iconSizeMap: Record<InputSize, IconSize> = { sm: 16, md: 20, lg: 24 }
 
-/** Fixed pixel size of the inline error-message icon (proportional to the 12–14px message text). */
-const ERROR_ICON_SIZE: IconSize = 16
-
 /**
  * Text input control with optional label, trailing icon and helper/error message.
  *
@@ -68,19 +62,23 @@ export function Input({
   message,
   messageType = 'info',
   className,
-  id: externalId,
+  id,
+  'aria-describedby': describedBy,
   ...rest
 }: Readonly<InputProps>) {
-  const autoId = useId()
-  const inputId = externalId ?? autoId
-  const messageId = message ? `${inputId}-message` : undefined
-  const hasError = messageType === 'error' && !!message
+  // Ids and error state: the label/message links, the consumer's description kept beside them.
+  const {
+    controlId,
+    messageId,
+    describedBy: ariaDescribedBy,
+    hasError,
+  } = useFieldState({ id, message, messageType, describedBy })
 
   const input = (
     <input
-      id={inputId}
+      id={controlId}
       aria-invalid={hasError || undefined}
-      aria-describedby={messageId}
+      aria-describedby={ariaDescribedBy}
       className={clsx(
         inputVariants({ size, variant, invalid: hasError, hasIcon: !!icon }),
         className
@@ -103,29 +101,17 @@ export function Input({
   if (!label && !message) return control
 
   return (
-    <div className={inputFieldVariants({ size, variant })}>
-      {label ? (
-        <label htmlFor={inputId} className={INPUT_LABEL_CLASS}>
-          {label}
-        </label>
-      ) : null}
+    <Field
+      size={size}
+      variant={variant}
+      controlId={controlId}
+      label={label}
+      message={message}
+      messageId={messageId}
+      hasError={hasError}
+    >
       {control}
-      {message ? (
-        <p
-          id={messageId}
-          role={hasError ? 'alert' : undefined}
-          className={clsx(
-            INPUT_MESSAGE_CLASS,
-            hasError && INPUT_MESSAGE_ERROR_CLASS
-          )}
-        >
-          {hasError ? (
-            <Icon name="ExclamationCircle" size={ERROR_ICON_SIZE} />
-          ) : null}
-          {message}
-        </p>
-      ) : null}
-    </div>
+    </Field>
   )
 }
 

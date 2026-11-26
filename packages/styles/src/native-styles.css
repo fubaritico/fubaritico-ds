@@ -40,6 +40,7 @@
 @import './styles/spinner.css';
 @import './styles/table.css';
 @import './styles/tabs.css';
+@import './styles/textarea.css'; /* extension of input.css — MUST load after it */
 @import './styles/toast.css';
 @import './styles/tooltip.css';
 @import './styles/truncated-text.css';

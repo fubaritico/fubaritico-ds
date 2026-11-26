@@ -30,21 +30,21 @@ import { Input } from '@fubaritico/react/Input'
 ## Basic usage
 
 ```tsx
-<Input placeholder="Enter text" />
+<Input aria-label="Name" placeholder="Enter text" />
 ```
 
 ## Variants & options
 
 ```tsx
 // Sizes
-<Input size="sm" placeholder="Small" />
-<Input size="md" placeholder="Medium (default)" />
-<Input size="lg" placeholder="Large" />
+<Input size="sm" aria-label="Small" placeholder="Small" />
+<Input size="md" aria-label="Medium" placeholder="Medium (default)" />
+<Input size="lg" aria-label="Large" placeholder="Large" />
 
 <Input variant="dark" label="Name" message="On a dark panel." placeholder="Name" />
 
 // Trailing icon (decorative)
-<Input icon="MagnifyingGlass" placeholder="Search" />
+<Input icon="MagnifyingGlass" aria-label="Search" placeholder="Search" />
 
 // Label (linked to the control)
 <Input label="Email" type="email" placeholder="you@example.com" />
@@ -61,14 +61,14 @@ import { Input } from '@fubaritico/react/Input'
 />
 
 // Disabled
-<Input disabled placeholder="Can't touch this" />
+<Input label="Disabled" disabled placeholder="Can't touch this" />
 ```
 
 ## Edge cases
 
 ```tsx
 // Field with only a message, no label
-<Input message="Hint only" />
+<Input aria-label="Code" message="Hint only" />
 
 // Everything at once
 <Input
@@ -79,10 +79,10 @@ import { Input } from '@fubaritico/react/Input'
 />
 
 // messageType="error" with NO message → no error styling, no aria-invalid
-<Input messageType="error" />
+<Input label="Email" messageType="error" />
 
 // Controlled input
-<Input value={value} onChange={(e) => setValue(e.target.value)} />
+<Input label="Name" value={value} onChange={(e) => setValue(e.target.value)} />
 ```
 
 ## Props / API
@@ -101,7 +101,10 @@ import { Input } from '@fubaritico/react/Input'
 ## Accessibility
 
 - **Label**: rendered as a real `<label htmlFor>` and exposed via `getByLabelText`.
-- **Message**: linked to the control with `aria-describedby="<id>-message"`.
+- **No label**: without `label`, the control has no accessible name — pass `aria-label` or
+  `aria-labelledby`. A `placeholder` is not a name.
+- **Message**: linked to the control with `aria-describedby="<id>-message"`; an `aria-describedby` of
+  yours is kept beside it, never in its place.
 - **Error**: sets `aria-invalid="true"` on the control, `role="alert"` on the message (so it is
   announced), and prepends a leading icon — so the error state is conveyed by **icon + text**, never by
   colour alone (WCAG 1.4.1).
@@ -109,6 +112,9 @@ import { Input } from '@fubaritico/react/Input'
   decoration only, never a control.
 
 ## Notes
+
+> **Warning** — an Input without `label` must get `aria-label` or `aria-labelledby`, or screen
+> readers announce an unnamed field.
 
 > **Note** — `id` is optional: when omitted, a stable `useId()` value is generated and used for both
 > the label association and the `aria-describedby` link. Pass `id` only when you need a known value.

@@ -40,7 +40,12 @@ describe('Input', () => {
   describe('variants', () => {
     it('should render the dark scheme on the control, the field and the icon wrapper', () => {
       const { container } = render(
-        <Input variant="dark" label="Name" message="Help" icon="MagnifyingGlass" />
+        <Input
+          variant="dark"
+          label="Name"
+          message="Help"
+          icon="MagnifyingGlass"
+        />
       )
       expect(screen.getByRole('textbox')).toHaveClass('ui-input--dark')
       expect(container.firstChild).toHaveClass('ui-field--dark')
@@ -186,6 +191,14 @@ describe('Input', () => {
   })
 
   describe('edge cases', () => {
+    it("should keep the consumer's aria-describedby beside the message's", () => {
+      render(<Input id="i" message="Required" aria-describedby="hint" />)
+      expect(screen.getByRole('textbox')).toHaveAttribute(
+        'aria-describedby',
+        'i-message hint'
+      )
+    })
+
     it('should render bare (no field wrapper) when neither label nor message is set', () => {
       const { container } = render(<Input />)
       expect(container.querySelector('.ui-field')).not.toBeInTheDocument()
