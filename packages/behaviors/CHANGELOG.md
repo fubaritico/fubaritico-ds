@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.11.0](https://github.com/fubaritico/fubaritico-ds/compare/v0.10.0...v0.11.0) (2026-11-26)
+
+### Features
+
+- **reference:** a headless chat to talk with an agent ([1162591](https://github.com/fubaritico/fubaritico-ds/commit/11625916f072db70ad44d4702320ddf3ed484bc3))
+
 # [0.10.0](https://github.com/fubaritico/fubaritico-ds/compare/v0.9.0...v0.10.0) (2026-11-14)
 
 - feat(reference)!: a "no colour" state for the color picker, beside automatic ([62e9baf](https://github.com/fubaritico/fubaritico-ds/commit/62e9baf44a8d312b22d3d00d36da39df8180e99e))
