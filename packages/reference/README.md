@@ -42,7 +42,7 @@ Atoms and molecules: Alert, Avatar, Badge, Button, Card, Checkbox, Dropdown, Ico
 Input, LinkButton, Listbox, NextLinkButton, Pagination, ProgressBar, Rating, Skeleton, Spinner,
 Textarea, Tooltip, Typography.
 Overlays: BottomSheet, Drawer, Modal.
-Composites: DataTable, Menu, Tabs, Typeahead.
+Composites: Chat, DataTable, Menu, Tabs, Typeahead.
 
 Not shipped yet: `Carousel` and the `next/*` adapters (still on Tailwind, in the migration queue),
 `DatePicker` and `Toast` (not written).

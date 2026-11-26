@@ -35,6 +35,10 @@ describe('toReactAttributes', () => {
       ).toEqual({ maxLength: 9, spellCheck: 'false', autoCapitalize: 'off', autoComplete: 'off' })
     })
 
+    it('maps enterkeyhint to enterKeyHint', () => {
+      expect(toReactAttributes({ enterkeyhint: 'send' })).toEqual({ enterKeyHint: 'send' })
+    })
+
     it('maps popovertarget to popoverTarget', () => {
       expect(toReactAttributes({ popovertarget: 'p' })).toEqual({ popoverTarget: 'p' })
     })

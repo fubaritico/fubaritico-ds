@@ -101,6 +101,17 @@ paths:
   collapses the union to `never`). `resize: vertical`, not `block` (not Baseline). The label/message
   layer is the internal `Field` + `useFieldState` (`components/Field`, not in the root barrel), shared
   by Input and Textarea; it merges a consumer's `aria-describedby` with the message id.
+- **Chat: headless, the conversation is the consumer's (2026-11-26, REACT-164)** — `ChatService`
+  (`behaviors`) owns draft, send/stop/retry, scroll following, announcements and ARIA; it only READS
+  `messages`. Bubbles on both sides (the dev's choice « A »). Accessibility: `role="log"` +
+  `aria-live="off"` + `aria-busy` while streaming, a separate polite `role="status"` reads a finished
+  answer ONCE (deduplicated by id/status/content; never the history present at mount or loaded at once,
+  never an empty stopped answer). Send/Stop is `aria-disabled`, never `disabled`: Chrome's focus
+  fixup drops the focus of a newly disabled element at the next rendering step — a test must wait two
+  frames to catch it. Enter during an IME composition does not send (`isComposing`, on React's
+  `nativeEvent`). The log is a tab stop only while it overflows (the thread measures after each
+  render). `<Chat>` re-pushes its props on every render: the props are the source of truth over an
+  injected service. Duplicate message id → `onWarn` (the dev's call, option 2), never a throw.
 - **Input error state is NOT colour-only**: an error (`messageType="error"` + a non-empty `message`) recolours the message to `--color-destructive-hover` (red.600 #dc2626, ~5.9:1 — red.500 #ef4444 is only 3.73:1, fails AA text) AND prepends an `ExclamationCircle` icon (aria-hidden) so it reads by icon+text, not colour (WCAG 1.4.1). The border/ring keep red.500 (#ef4444, 3.73:1 ≥3:1 OK for a UI-component boundary). `messageType="error"` with no `message` does nothing (no `aria-invalid`, no styling).
 - **Input `role="alert"` is conditionally rendered** (alert `<p>` appears with the error): this matches MUI/react-aria FormHelperText and is conformant; a few screen readers may under-announce a live region injected already-populated. Deliberate (no always-present `sr-only` container) — revisit only if real SR testing shows a miss.
 - **Rating is display-only + grayscale by design** — REACT-140 (the clickable Phase-2 shape): `role="img"` + computed `aria-label` ("Rating: X out of Y", English default — pass `aria-label` to localise); the SVG/stars are `aria-hidden`. NO interaction/keyboard (a settable rating would be a separate interactive control; dev's Phase-2 shape = half-step clickable stars + callbacks, nothing more). NO traffic-light: fill = `--color-rating-filled` (neutral.900, repointed from amber.400) on `--color-rating-empty` (neutral.300); the score is read from the fill proportion + the number (never colour → 1.4.1).

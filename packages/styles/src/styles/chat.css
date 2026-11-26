@@ -1,0 +1,322 @@
+/**
+ * Chat — native BEM skin.
+ *
+ * A column: the conversation log (`__thread`, scrolls), the empty state (`__empty`, suggestions), the
+ * composer (`__composer`: the Textarea + the send / stop IconButton). Messages are bubbles on both
+ * sides: the user's at the inline end on the emphasis colour, the assistant's at the inline start on
+ * a sunken surface. Every look is a `--ui-chat-*` var, so a theme can flatten the assistant's bubble
+ * into plain text (`--ui-chat-assistant-bg: transparent`, `--ui-chat-assistant-padding-inline: 0`).
+ *
+ * The Textarea and the buttons keep their own skins; this block only places them.
+ *
+ * The typing dots are exactly three `__typing-dot` children: the wave staggers them by position
+ * (`:nth-child`). The adapter renders three, no more.
+ *
+ * Override surface (white-label), by precedence:
+ *   1. Redefine the component-scoped `--ui-chat-*` vars (surgical re-skin).
+ *   2. Redefine a global token (e.g. `--color-primary`) → re-skins everything that uses it.
+ *   3. Write any plain selector: being unlayered, it beats this layered skin with no specificity war.
+ *
+ * Values come from @fubaritico/tokens. The skin is self-sufficient (own box-sizing + font-family)
+ * since the DS ships no global reset.
+ */
+@layer ui.components {
+  .ui-chat {
+    /* ---- override API (component-scoped) ---- */
+    --ui-chat-bg: var(--color-surface);
+    --ui-chat-fg: var(--color-text);
+    --ui-chat-font-family: var(--font-roboto);
+    --ui-chat-font-size: var(--font-size-base);
+    --ui-chat-line-height: var(--font-line-height-normal);
+    /* thread */
+    --ui-chat-thread-padding: var(--spacing-4);
+    --ui-chat-message-gap: var(--spacing-3);
+    --ui-chat-thread-ring-color: var(--color-focus);
+    --ui-chat-thread-ring-width: 2px;
+    /* Negative: the thread clips its overflow, so the ring is drawn inside the box. */
+    --ui-chat-thread-ring-offset: calc(-1 * var(--ui-chat-thread-ring-width));
+    /* bubbles */
+    --ui-chat-message-max-inline-size: 80%;
+    --ui-chat-message-padding-block: var(--spacing-2);
+    --ui-chat-message-padding-inline: var(--spacing-3);
+    --ui-chat-message-radius: var(--radius-lg);
+    /* Between a bubble's text, its error line and its Retry button. */
+    --ui-chat-message-inner-gap: var(--spacing-1);
+    /* The bubble's tail: a small triangle at its bottom corner, on the writer's side. `0px` removes it. */
+    --ui-chat-tail-size: var(--spacing-2);
+    --ui-chat-user-bg: var(--color-primary);
+    --ui-chat-user-fg: var(--color-text-on-primary);
+    --ui-chat-assistant-bg: var(--color-surface-sunken);
+    --ui-chat-assistant-fg: var(--color-text);
+    --ui-chat-assistant-padding-inline: var(--ui-chat-message-padding-inline);
+    /* error under a failed message */
+    --ui-chat-error-fg: var(--color-text-destructive);
+    --ui-chat-error-font-size: var(--font-size-sm);
+    --ui-chat-error-gap: var(--spacing-1);
+    /* typing dots of an answer not started yet */
+    --ui-chat-typing-dot-size: var(--spacing-1-5);
+    --ui-chat-typing-dot-color: var(--color-text-secondary);
+    /* round by nature: one var, no corners */
+    --ui-chat-typing-dot-radius: var(--radius-full);
+    --ui-chat-typing-gap: var(--spacing-1);
+    --ui-chat-typing-padding-block: var(--spacing-1);
+    /* The resting dots, between two passes of the wave. */
+    --ui-chat-typing-dot-dim-opacity: 0.3;
+    --ui-chat-typing-duration: 1.2s; /* one wave over the three dots; no motion-duration token fits a loop */
+    /* empty state */
+    --ui-chat-empty-padding: var(--spacing-6);
+    --ui-chat-empty-gap: var(--spacing-3);
+    --ui-chat-empty-fg: var(--color-text-secondary);
+    --ui-chat-suggestion-gap: var(--spacing-2);
+    /* composer */
+    --ui-chat-composer-padding: var(--spacing-3);
+    --ui-chat-composer-gap: var(--spacing-2);
+    --ui-chat-composer-border-color: var(--color-border);
+    --ui-chat-composer-border-width: 1px;
+    --ui-chat-action-inert-opacity: 0.5;
+
+    /* The containing block of the screen-reader-only status region. */
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+    background-color: var(--ui-chat-bg);
+    color: var(--ui-chat-fg);
+    font-family: var(--ui-chat-font-family);
+    font-size: var(--ui-chat-font-size);
+    line-height: var(--ui-chat-line-height);
+  }
+
+  /* ---- thread: the conversation log, the only part that scrolls ---- */
+  .ui-chat__thread {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--ui-chat-message-gap);
+    min-block-size: 0;
+    padding: var(--ui-chat-thread-padding);
+    overflow-y: auto;
+    /* A scroll inside the thread never chains to the page. */
+    overscroll-behavior: contain;
+  }
+
+  /* Focusable since it scrolls (keyboard reading); the ring sits inside the box, which clips it. */
+  .ui-chat__thread:focus-visible {
+    outline: var(--ui-chat-thread-ring-width) solid
+      var(--ui-chat-thread-ring-color);
+    outline-offset: var(--ui-chat-thread-ring-offset);
+  }
+
+  /* ---- message: a bubble ---- */
+  .ui-chat__message {
+    /* The containing block of the screen-reader-only speaker: it stays inside the scrolling thread. */
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-chat-message-inner-gap);
+    max-inline-size: var(--ui-chat-message-max-inline-size);
+    padding-block: var(--ui-chat-message-padding-block);
+    border-start-start-radius: var(
+      --ui-chat-message-radius-start-start,
+      var(--ui-chat-message-radius)
+    );
+    border-start-end-radius: var(
+      --ui-chat-message-radius-start-end,
+      var(--ui-chat-message-radius)
+    );
+    border-end-start-radius: var(
+      --ui-chat-message-radius-end-start,
+      var(--ui-chat-message-radius)
+    );
+    border-end-end-radius: var(
+      --ui-chat-message-radius-end-end,
+      var(--ui-chat-message-radius)
+    );
+  }
+
+  .ui-chat__message--user {
+    align-self: flex-end;
+    padding-inline: var(--ui-chat-message-padding-inline);
+    /* Square where the tail leaves the bubble; still overridable through the corner var. */
+    border-end-end-radius: var(--ui-chat-message-radius-end-end, 0);
+    background-color: var(--ui-chat-user-bg);
+    color: var(--ui-chat-user-fg);
+  }
+
+  .ui-chat__message--assistant {
+    align-self: flex-start;
+    padding-inline: var(--ui-chat-assistant-padding-inline);
+    border-end-start-radius: var(--ui-chat-message-radius-end-start, 0);
+    background-color: var(--ui-chat-assistant-bg);
+    color: var(--ui-chat-assistant-fg);
+  }
+
+  /* ---- the tail: a right triangle against the bubble's bottom corner, pointing outwards ----
+     Painted with the bubble's own background (`inherit`), so a re-coloured bubble keeps its tail. The
+     clip-path is physical: `:dir(rtl)` mirrors it, as the logical inset already moves the box. */
+  .ui-chat__message::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0;
+    inline-size: var(--ui-chat-tail-size);
+    block-size: var(--ui-chat-tail-size);
+    background-color: inherit;
+  }
+
+  .ui-chat__message--user::after {
+    inset-inline-end: calc(-1 * var(--ui-chat-tail-size));
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+
+  .ui-chat__message--assistant::after {
+    inset-inline-start: calc(-1 * var(--ui-chat-tail-size));
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .ui-chat__message--user:dir(rtl)::after {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .ui-chat__message--assistant:dir(rtl)::after {
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+
+  /* The text keeps the line breaks the user typed; a long word or URL wraps instead of overflowing. */
+  .ui-chat__content {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- error under a failed message: icon + text, never colour alone (WCAG 1.4.1) ---- */
+  .ui-chat__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ui-chat-error-gap);
+    margin: 0;
+    color: var(--ui-chat-error-fg);
+    font-size: var(--ui-chat-error-font-size);
+  }
+
+  /* The icon sits on the FIRST line, however many lines the error wraps to: its box is one line tall
+     (`1lh`) and the SVG centres its glyph in it (its viewBox keeps the aspect ratio). */
+  .ui-chat__error-icon {
+    flex: none;
+    block-size: 1lh;
+  }
+
+  .ui-chat__retry {
+    align-self: flex-start;
+  }
+
+  /* ---- typing dots: an answer under way with no text yet (decorative, aria-hidden) ---- */
+  .ui-chat__typing {
+    display: inline-flex;
+    gap: var(--ui-chat-typing-gap);
+    padding-block: var(--ui-chat-typing-padding-block);
+  }
+
+  .ui-chat__typing-dot {
+    inline-size: var(--ui-chat-typing-dot-size);
+    block-size: var(--ui-chat-typing-dot-size);
+    border-radius: var(--ui-chat-typing-dot-radius);
+    background-color: var(--ui-chat-typing-dot-color);
+    animation: ui-chat-typing var(--ui-chat-typing-duration) ease-in-out
+      infinite;
+  }
+
+  .ui-chat__typing-dot:nth-child(2) {
+    animation-delay: calc(var(--ui-chat-typing-duration) / 6);
+  }
+
+  .ui-chat__typing-dot:nth-child(3) {
+    animation-delay: calc(var(--ui-chat-typing-duration) / 3);
+  }
+
+  /* ---- empty state: an invitation and clickable suggestions ---- */
+  .ui-chat__empty {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-chat-empty-gap);
+    padding: var(--ui-chat-empty-padding);
+    color: var(--ui-chat-empty-fg);
+    text-align: center;
+  }
+
+  .ui-chat__suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--ui-chat-suggestion-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---- composer: the field and the send / stop button ---- */
+  .ui-chat__composer {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    gap: var(--ui-chat-composer-gap);
+    padding: var(--ui-chat-composer-padding);
+    border-block-start: var(--ui-chat-composer-border-width) solid
+      var(--ui-chat-composer-border-color);
+  }
+
+  .ui-chat__input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .ui-chat__action {
+    flex: none;
+  }
+
+  /* Nothing to send: still focusable (it keeps the focus when an answer ends), visibly inert. */
+  .ui-chat__action:where([aria-disabled='true']) {
+    opacity: var(--ui-chat-action-inert-opacity);
+    cursor: not-allowed;
+  }
+
+  /* ---- screen-reader only: the speaker of a message, the status region ---- */
+  .ui-chat__speaker,
+  .ui-chat__status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+  }
+
+  @keyframes ui-chat-typing {
+    0%,
+    80%,
+    100% {
+      opacity: var(--ui-chat-typing-dot-dim-opacity);
+    }
+
+    40% {
+      opacity: 1;
+    }
+  }
+
+  /* Decorative motion: the dots stand still when the user opts out (WCAG 2.3.3). */
+  @media (prefers-reduced-motion: reduce) {
+    .ui-chat__typing-dot {
+      animation: none;
+    }
+  }
+}

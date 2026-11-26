@@ -1,5 +1,6 @@
 import {
   ArrowLeftIcon as ArrowLeftIcon16,
+  ArrowPathIcon as ArrowPathIcon16,
   ArrowRightIcon as ArrowRightIcon16,
   Bars3Icon as Bars3Icon16,
   BookmarkIcon as BookmarkIcon16,
@@ -19,14 +20,17 @@ import {
   LinkIcon as LinkIcon16,
   MagnifyingGlassIcon as MagnifyingGlassIcon16,
   MinusIcon as MinusIcon16,
+  PaperAirplaneIcon as PaperAirplaneIcon16,
   PlayIcon as PlayIcon16,
   PlusIcon as PlusIcon16,
   StarIcon as StarIcon16,
+  StopIcon as StopIcon16,
   UserIcon as UserIcon16,
   XMarkIcon as XMarkIcon16,
 } from '@heroicons/react/16/solid'
 import {
   ArrowLeftIcon as ArrowLeftIcon20,
+  ArrowPathIcon as ArrowPathIcon20,
   ArrowRightIcon as ArrowRightIcon20,
   ArrowTopRightOnSquareIcon as ArrowTopRightOnSquareIcon20,
   Bars3Icon as Bars3Icon20,
@@ -50,10 +54,12 @@ import {
   MinusIcon as MinusIcon20,
   PhotoIcon as PhotoIcon20,
   PlayCircleIcon as PlayCircleIcon20,
+  PaperAirplaneIcon as PaperAirplaneIcon20,
   PlayIcon as PlayIcon20,
   PlusIcon as PlusIcon20,
   ShareIcon as ShareIcon20,
   StarIcon as StarIcon20,
+  StopIcon as StopIcon20,
   TvIcon as TvIcon20,
   UserIcon as UserIcon20,
   UsersIcon as UsersIcon20,
@@ -61,6 +67,7 @@ import {
 } from '@heroicons/react/20/solid'
 import {
   ArrowLeftIcon as ArrowLeftIcon24,
+  ArrowPathIcon as ArrowPathIcon24,
   ArrowRightIcon as ArrowRightIcon24,
   ArrowTopRightOnSquareIcon as ArrowTopRightOnSquareIcon24,
   Bars3Icon as Bars3Icon24,
@@ -84,10 +91,12 @@ import {
   MinusIcon as MinusIcon24,
   PhotoIcon as PhotoIcon24,
   PlayCircleIcon as PlayCircleIcon24,
+  PaperAirplaneIcon as PaperAirplaneIcon24,
   PlayIcon as PlayIcon24,
   PlusIcon as PlusIcon24,
   ShareIcon as ShareIcon24,
   StarIcon as StarIcon24,
+  StopIcon as StopIcon24,
   TvIcon as TvIcon24,
   UserIcon as UserIcon24,
   UsersIcon as UsersIcon24,
@@ -102,6 +111,7 @@ type HeroIcon = ComponentType<SVGProps<SVGSVGElement>>
 /** The 24 px outline set — sizes above 20 px. */
 const iconMap24: Record<string, HeroIcon> = {
   ArrowLeft: ArrowLeftIcon24,
+  ArrowPath: ArrowPathIcon24,
   ArrowRight: ArrowRightIcon24,
   ArrowTopRightOnSquare: ArrowTopRightOnSquareIcon24,
   Bars3: Bars3Icon24,
@@ -124,11 +134,13 @@ const iconMap24: Record<string, HeroIcon> = {
   Link: LinkIcon24,
   MagnifyingGlass: MagnifyingGlassIcon24,
   Minus: MinusIcon24,
+  PaperAirplane: PaperAirplaneIcon24,
   Play: PlayIcon24,
   PlayCircle: PlayCircleIcon24,
   Plus: PlusIcon24,
   Share: ShareIcon24,
   Star: StarIcon24,
+  Stop: StopIcon24,
   Tv: TvIcon24,
   User: UserIcon24,
   Users: UsersIcon24,
@@ -138,6 +150,7 @@ const iconMap24: Record<string, HeroIcon> = {
 /** The 20 px solid set — sizes 17 to 20 px; also the reference list of names. */
 const iconMap20: Record<string, HeroIcon> = {
   ArrowLeft: ArrowLeftIcon20,
+  ArrowPath: ArrowPathIcon20,
   ArrowRight: ArrowRightIcon20,
   ArrowTopRightOnSquare: ArrowTopRightOnSquareIcon20,
   Bars3: Bars3Icon20,
@@ -160,11 +173,13 @@ const iconMap20: Record<string, HeroIcon> = {
   Link: LinkIcon20,
   MagnifyingGlass: MagnifyingGlassIcon20,
   Minus: MinusIcon20,
+  PaperAirplane: PaperAirplaneIcon20,
   Play: PlayIcon20,
   PlayCircle: PlayCircleIcon20,
   Plus: PlusIcon20,
   Share: ShareIcon20,
   Star: StarIcon20,
+  Stop: StopIcon20,
   Tv: TvIcon20,
   User: UserIcon20,
   Users: UsersIcon20,
@@ -174,6 +189,7 @@ const iconMap20: Record<string, HeroIcon> = {
 /** The 16 px micro set — sizes up to 16 px, completed by the 20 px set where it has no glyph. */
 const iconMap16: Record<string, HeroIcon> = {
   ArrowLeft: ArrowLeftIcon16,
+  ArrowPath: ArrowPathIcon16,
   ArrowRight: ArrowRightIcon16,
   Bars3: Bars3Icon16,
   Bookmark: BookmarkIcon16,
@@ -193,9 +209,11 @@ const iconMap16: Record<string, HeroIcon> = {
   Link: LinkIcon16,
   MagnifyingGlass: MagnifyingGlassIcon16,
   Minus: MinusIcon16,
+  PaperAirplane: PaperAirplaneIcon16,
   Play: PlayIcon16,
   Plus: PlusIcon16,
   Star: StarIcon16,
+  Stop: StopIcon16,
   User: UserIcon16,
   XMark: XMarkIcon16,
 }
@@ -203,6 +221,7 @@ const iconMap16: Record<string, HeroIcon> = {
 /** The names of the design system's icons. */
 export type IconName =
   | 'ArrowLeft'
+  | 'ArrowPath'
   | 'ArrowRight'
   | 'ArrowTopRightOnSquare'
   | 'Bars3'
@@ -225,11 +244,13 @@ export type IconName =
   | 'Link'
   | 'MagnifyingGlass'
   | 'Minus'
+  | 'PaperAirplane'
   | 'Play'
   | 'PlayCircle'
   | 'Plus'
   | 'Share'
   | 'Star'
+  | 'Stop'
   | 'Tv'
   | 'User'
   | 'Users'

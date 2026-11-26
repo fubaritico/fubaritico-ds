@@ -38,6 +38,20 @@ export type {
   CardFooterAlign,
 } from './components/Card'
 
+export { Chat } from './components/Chat'
+export type {
+  ChatComposerProps,
+  ChatEmptyProps,
+  ChatLabels,
+  ChatMessage,
+  ChatMessageStatus,
+  ChatProps,
+  ChatRole,
+  ChatSuggestionProps,
+  ChatSuggestionsProps,
+  ChatThreadProps,
+} from './components/Chat'
+
 export { Checkbox } from './components/Checkbox'
 export type { CheckboxProps, CheckboxSize } from './components/Checkbox'
 export { ColorField } from './components/ColorField'

@@ -35,6 +35,7 @@ const REACT_NAMES: ReadonlyMap<string, string> = new Map([
   ['autocomplete', 'autoComplete'],
   ['readonly', 'readOnly'],
   ['popovertarget', 'popoverTarget'],
+  ['enterkeyhint', 'enterKeyHint'],
 ])
 
 /**

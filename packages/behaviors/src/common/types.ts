@@ -19,6 +19,11 @@ export interface KeyboardLike {
   metaKey?: boolean
   /** Enlarges a step where the service supports it (e.g. ×10 on a colour channel). */
   shiftKey?: boolean
+  /**
+   * Whether an input method (IME: Japanese, Chinese, Korean…) is composing — its Enter confirms the
+   * composed characters and must never act as a command. React exposes it on `event.nativeEvent`.
+   */
+  isComposing?: boolean
 }
 
 /**
