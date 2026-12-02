@@ -40,7 +40,12 @@ export default defineConfig({
         // Pre-bundled up front: discovered mid-run, a dependency makes Vite re-optimize and reload,
         // and the reloaded copy runs against a second React (`Cannot read properties of null`).
         optimizeDeps: {
-          include: ['@tanstack/react-table', '@tanstack/react-virtual'],
+          include: [
+            '@tanstack/react-table',
+            '@tanstack/react-virtual',
+            'react-router',
+            'react-router/dom',
+          ],
         },
         test: {
           name: 'browser',

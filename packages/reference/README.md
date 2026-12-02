@@ -9,8 +9,8 @@ The React components of the fubaritico design system. Tailwind-free: the look co
 pnpm add @fubaritico/react @fubaritico/styles @fubaritico/tokens
 ```
 
-`react` and `react-dom` are peers. `react-router-dom` and `next` are **optional** peers, needed
-only by `LinkButton` and `NextLinkButton` respectively.
+`react` and `react-dom` are peers. `react-router` (`>=7`; React Router 8 has no `react-router-dom`)
+and `next` are **optional** peers, needed only by `LinkButton` and `NextLinkButton` respectively.
 
 ## Use
 

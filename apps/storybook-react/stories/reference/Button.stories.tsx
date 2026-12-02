@@ -1,4 +1,4 @@
-// Plain Button — CSS-free + router-free subpath (no Tailwind, no react-router-dom in Storybook).
+// Plain Button — CSS-free + router-free subpath (no Tailwind; the router adapter is LinkButton).
 import { Button } from '@fubaritico/react/Button'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'

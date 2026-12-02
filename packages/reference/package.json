@@ -58,10 +58,10 @@
     "next": ">=14",
     "react": ">=19",
     "react-dom": ">=19",
-    "react-router-dom": ">=7"
+    "react-router": ">=7"
   },
   "peerDependenciesMeta": {
-    "react-router-dom": {
+    "react-router": {
       "optional": true
     },
     "next": {
@@ -84,7 +84,9 @@
     "jsdom": "catalog:",
     "next": "^16.2.0",
     "playwright": "catalog:",
-    "react-router-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "catalog:",
     "tsup": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

@@ -16,9 +16,10 @@ packageExtensions:
 
 catalog:
   # React ecosystem
-  react: 19.2.4
-  react-dom: 19.2.4
-  react-router-dom: 7.5.2
+  react: 19.3.1
+  react-dom: 19.3.1
+  # v8 merged `react-router-dom` into `react-router` (no 8 of `-dom` exists); needs React >=19.2.7.
+  react-router: 8.5.3
 
   # Module Federation
   '@module-federation/vite': 1.11.0
@@ -41,8 +42,8 @@ catalog:
 
   # TypeScript
   typescript: 5.7.2
-  '@types/react': 19.2.14
-  '@types/react-dom': 19.2.3
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
   '@types/node': 22.14.0
   '@types/express': 5.0.1
 

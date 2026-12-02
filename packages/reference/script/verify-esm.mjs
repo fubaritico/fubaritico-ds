@@ -4,7 +4,7 @@
  *
  * It imports `dist/index.js` and `dist/components/<Name>/index.js` for each emitted component, i.e.
  * everything the `exports` map (`.` and `./*`) can serve. Components that need a peer the package
- * declares as optional (`next`, `react-router-dom`) are loaded too: both are dev dependencies here.
+ * declares as optional (`next`, `react-router`) are loaded too: both are dev dependencies here.
  * Any failure exits non-zero with the module and the error.
  */
 import { existsSync } from 'node:fs'

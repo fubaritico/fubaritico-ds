@@ -18,7 +18,7 @@ export default defineConfig((options) => ({
   external: [
     'react',
     'react-dom',
-    'react-router-dom',
+    'react-router',
     'next',
     'next/link',
     'next/image',

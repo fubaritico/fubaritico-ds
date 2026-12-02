@@ -71,7 +71,7 @@
     "msw": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router-dom": "catalog:",
+    "react-router": "catalog:",
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {

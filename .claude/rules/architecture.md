@@ -26,7 +26,7 @@ paths:
 | Web Components  | Stencil (`@stencil/core`)                       | 4.43.5  |
 | WC → React      | `@stencil/react-output-target`                  | 1.5.x   |
 | WC → Angular    | `@stencil/angular-output-target`                | 1.3.x   |
-| Reference UI    | React                                           | 19.2.x  |
+| Reference UI    | React (+ React Router 8 for `LinkButton`)       | 19.3.x  |
 | Styling         | Native BEM skin (`@layer`, `--ui-*` vars) + CVA | —       |
 | Design tokens   | Style Dictionary (DTCG, hex output)             | —       |
 | Language        | TypeScript                                      | ~5.7.2  |
