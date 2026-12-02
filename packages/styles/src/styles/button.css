@@ -27,6 +27,8 @@
     --ui-button-transition-easing: var(--easing-standard);
     --ui-button-font-family: var(--font-roboto);
     --ui-button-font-weight: var(--font-weight-medium);
+    /* a LinkButton is an `<a>`: the UA underlines links, a button skin does not */
+    --ui-button-text-decoration: none;
     --ui-button-gap: var(--spacing-2);
     /* size recipe (md default) */
     --ui-button-height: var(--spacing-10);
@@ -58,6 +60,7 @@
     font-family: var(--ui-button-font-family);
     font-weight: var(--ui-button-font-weight);
     font-size: var(--ui-button-font-size);
+    text-decoration: var(--ui-button-text-decoration);
     background-color: var(--ui-button-bg);
     color: var(--ui-button-fg);
     cursor: pointer;
