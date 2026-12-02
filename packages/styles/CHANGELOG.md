@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.12.0](https://github.com/fubaritico/fubaritico-ds/compare/v0.11.0...v0.12.0) (2026-12-02)
+
+### Bug Fixes
+
+- **styles:** drop the link underline from the button skin ([38f1d6b](https://github.com/fubaritico/fubaritico-ds/commit/38f1d6b983240406fcb624d25f02d28251380634))
+
 # [0.11.0](https://github.com/fubaritico/fubaritico-ds/compare/v0.10.0...v0.11.0) (2026-11-26)
 
 ### Features

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.12.0](https://github.com/fubaritico/fubaritico-ds/compare/v0.11.0...v0.12.0) (2026-12-02)
+
+### Features
+
+- **reference:** linkbutton on react router 8, react 19.3 ([c698c7f](https://github.com/fubaritico/fubaritico-ds/commit/c698c7f1866a94690979396bb317b4e2e3a50784))
+
 # [0.11.0](https://github.com/fubaritico/fubaritico-ds/compare/v0.10.0...v0.11.0) (2026-11-26)
 
 ### Features
