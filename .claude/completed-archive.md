@@ -3,6 +3,21 @@
 Entries of 2026-10-22 and before, moved out of `completed.md` (it keeps the last two sessions). Translated into
 English on 2026-10-22. Not loaded at launch. Since 2026-10-22 every delivery also has its Fait ticket on the board.
 
+### 2026-11-14/15 — « aucune couleur » and copy / paste for Atlas, release 0.10.0
+
+**One span** (14/11 22:57 → 15/11 00:58, 2h01), 15 days after 0.9.0. A new chantier. Pushed (`d4968fc`).
+
+- **« Aucune couleur » (REACT-161)**, asked by Atlas (CARTO-445): the explicit `'none'` beside automatic,
+  `allowNone`. The dev's calls: the diagonal swatch for « aucune » (« comme pour les palettes dans
+  Illustrator »), a magic wand for automatic (« c'est magique. Mets une baguette magique », then flipped),
+  a segmented control, the auto toggle removed, `'none'` without `allowNone` treated like `null`.
+- **Copy / paste (REACT-160)**, the dev's own need in the Cartographer: buttons on the field's row, hidden
+  without a clipboard, outline `IconButton`s, Windows-like icons. « relise pas avant que tu aies fait le
+  copier coller » — respected. Checked in Storybook: « OK j'ai testé, c'est bon. »
+- **0.10.0 published** (REPO-163, `/release`, his two go's); Atlas's handoff written in europe-map.
+- A flaky Image test failed the pre-commit hook once → REACT-162 in Idées.
+- **My faults**: one `cd` despite the rule.
+
 ### 2026-10-30 — the MultiSelect for Atlas, release 0.9.0
 
 **One span** (17:32 → 19:53, 2h21), 6 days after 0.8.0. A new chantier. Pushed (`859606f`).

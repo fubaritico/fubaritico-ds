@@ -41,3 +41,6 @@ paths:
 - **commitlint `body-max-line-length` hidden by the pre-commit output**: a body line of 101 characters makes
   the commit fail, but the cause is buried under the gate's build and test output. Keep body lines ≤ 100;
   test a message alone with `pnpm exec commitlint --edit <file>` (or `echo "…" | pnpm exec commitlint`).
+- **A peer must also be a devDependency** — `reference` declared `react` as a peer only: pnpm then
+  auto-installed a stale `react` (19.2.4) and `react-router` 8 reported an unmet peer (needs >=19.2.7).
+  Every peer a package builds or tests against goes in its `devDependencies` too, on the catalog.
